@@ -1,0 +1,17 @@
+html[data-tema]{--primary:#A15C24;--secondary:#F0AC62;--bg:#FFF8EF;--ink:#59432E;--header-start:#F8CE95;--header-end:#F0AC62;--header-ink:#fff}
+html[data-tema=humberto]{--primary:#003B95;--secondary:#006CE4;--bg:#F5F7FA;--ink:#243B53;--header-start:#003B95;--header-end:#006CE4}
+html[data-tema=peatonal]{--primary:#C91850;--secondary:#FF385C;--bg:#FFF5F6;--ink:#42232D;--header-start:#C91850;--header-end:#FF385C}
+html[data-tema=cochera]{--primary:#263D38;--secondary:#387568;--bg:#EAF2EF;--ink:#263D38;--header-start:#263D38;--header-end:#387568}
+html[data-tema] body{background:var(--bg)!important;color:var(--ink)!important}
+html[data-tema] header{background:linear-gradient(110deg,var(--header-start),var(--header-end))!important;color:var(--header-ink)!important}
+html[data-tema] header h1,html[data-tema] header p,html[data-tema] header a,html[data-tema] header .eyebrow{color:var(--header-ink)!important}
+html[data-tema=principal] header h1,html[data-tema=principal] header p,html[data-tema=principal] header .eyebrow{color:#59432E!important}
+html[data-tema] .mr-action,html[data-tema] .btn:not(.secondary):not(.btn-whatsapp):not(.btn-reiniciar),html[data-tema] .snack-inventory-btn,html[data-tema] .centro-location-map{background:var(--primary)!important;color:white!important}
+html[data-tema] .mr-nav a,html[data-tema] .price,html[data-tema] .mr-market h2,html[data-tema] .mr-team h2{color:var(--primary)!important}
+html[data-tema] .mr-market{background:var(--bg);border-color:var(--secondary)}
+html[data-tema] footer{background:var(--bg)!important;color:var(--primary)!important}
+html[data-tema] .mr-wa,html[data-tema] .btn-whatsapp{background:#16803d!important;color:white!important}
+.mr-home .door.one{border-top:5px solid #003B95!important}.mr-home .door.two{border-top:5px solid #FF385C!important}
+.mr-home .door.one .cta{background:#003B95!important}.mr-home .door.two .cta{background:#C91850!important}
+.mr-home .door.one h2{color:#003B95!important}.mr-home .door.two h2{color:#C91850!important}
+.mr-home .mr-parking{border-top:5px solid #387568!important}.mr-home .mr-parking .mr-action{background:#263D38!important}

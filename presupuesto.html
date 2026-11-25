@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html data-tema="principal" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Calculadora de Presupuesto - Snacks &amp; Bebidas</title>
+<link href="/favicon.ico" rel="icon" type="image/x-icon"/>
+<style>     
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #fafafa;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(90deg, #879A86, #526B57);
+      padding: 1.2rem;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-weight: 600;
+      color: #fff;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #fff;
+      text-decoration: none;
+      background: #555;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .back-btn:hover {
+      background: #333;
+    }
+    .presupuesto {
+      padding: 2rem;
+      max-width: 900px;
+      margin: 1.5rem auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .presupuesto h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #444;
+    }
+    #lista-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .prod-card {
+      text-align: center;
+      padding: 1rem;
+      background: #fdfdfd;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .prod-card img {
+      width: 100px;
+      height: auto;
+      border-radius: 6px;
+      margin-bottom: 0.8rem;
+    }
+    .prod-card strong {
+      display: block;
+      margin: 0.4rem 0;
+      font-size: 1rem;
+    }
+    .precio {
+      color: #34483B;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .qty-controls {
+      margin-top: 0.6rem;
+    }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 50%;
+      background: #526B57;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .qty-btn.plus {
+      background: #2ecc71;
+    }
+    .qty-display {
+      display: inline-block;
+      width: 36px;
+      font-weight: bold;
+    }
+    .total-box {
+      text-align: center;
+      padding: 1.2rem;
+      background: #f9f9f9;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+    #total-presupuesto {
+      font-size: 1.6rem;
+      color: #526B57;
+      font-weight: bold;
+    }
+    .action-buttons {
+      margin-top: 1rem;
+    }
+    .btn {
+      padding: 0.7rem 1.4rem;
+      margin: 0 0.4rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-copiar {
+      background: #3498db;
+      color: white;
+    }
+    .btn-reiniciar {
+      background: #95a5a6;
+      color: white;
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+    }
+    .btn:hover {
+      opacity: 0.9;
+    }
+    @media (max-width: 600px) {
+      #lista-productos {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<style>
+body{background:#FAF9F6!important;color:#34483A} .mr-team,.mr-parking{max-width:1000px;margin:24px auto;padding:22px;background:white;border:1px solid #e4e7df;border-radius:22px;box-sizing:border-box;color:#34483A;font-family:Montserrat,Arial,sans-serif} .mr-team h2,.mr-parking h2{margin:0 0 8px;color:#34483A;font-size:1.4rem}.mr-team{text-align:center}.mr-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.mr-person{border:1px solid #e5e7eb;border-top:5px solid var(--accent);border-radius:16px;padding:18px 10px;background:white;min-width:0}.mr-person strong{display:block;color:var(--accent);font-size:1.2rem}.mr-person p{font-size:.9rem;margin:8px 0 14px}.mr-wa,.mr-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none!important;font-weight:600;padding:12px 14px;border-radius:12px;min-height:44px;box-sizing:border-box}.mr-wa{background:#16803d;color:white!important}.mr-wa svg{width:21px;height:21px;flex:none}.mr-action{background:#526B57;color:white!important}.mr-parking{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:center}.mr-parking img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f4f4f1;border-radius:16px}.mr-parking p{margin:8px 0 14px}.mr-parking a{margin:4px 4px 4px 0}.mr-route{background:white!important}.mr-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:12px}.mr-nav a{color:#526B57;text-decoration:none;font-weight:600;padding:8px} @media(max-width:650px){.mr-team,.mr-parking{margin:16px 12px;padding:15px}.mr-parking{grid-template-columns:1fr}.mr-person{padding:12px 6px}.mr-wa{padding:10px 8px;font-size:.85rem}}
+body{background:#fff!important;color:#293d32!important}header{background:#f5f6f2!important;color:#293d32!important}header h1,header p,header a,header .eyebrow{color:#34483a!important}footer{background:#f5f6f2!important;color:#526b57!important}.mr-nav{border-bottom:1px solid #e5e7e3;background:white}.mr-nav a{min-height:44px;display:inline-flex;align-items:center}.mr-parking,.mr-team,.mr-location{box-shadow:0 5px 20px #25382c09}.mr-parking img{object-fit:cover;aspect-ratio:4/3}.mr-route{margin:8px 0!important;text-align:center}.mr-person:first-child{--accent:#d94349!important}.mr-person:nth-child(2){--accent:#003b95!important}.mr-wa{background:#16803d!important}.mr-route,.mr-action,.mr-wa{overflow-wrap:anywhere}.mr-map-note{font-size:.82rem;color:#657268}.mr-home header{padding:36px 20px 22px}.mr-home h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.04em}.mr-home .doors{margin:26px auto;gap:22px}.mr-home .door{display:block;min-height:0;background:white;color:#293d32;border:1px solid #e3e7e0;box-shadow:0 6px 20px #25382c0d;border-radius:22px}.mr-home .door:before{display:none}.mr-home .door img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.mr-home .door-content{padding:20px}.mr-home .door h2{font-size:clamp(1.25rem,3vw,1.7rem);margin:6px 0}.mr-home .door p{color:#657268}.mr-home .cta{color:white}.mr-home .door .eyebrow{color:#526b57!important}.mr-home .note{color:#657268}.mr-home .mr-location{max-width:1000px}.mr-home .mr-route{margin:10px auto!important}.mr-home .mr-parking{margin-top:32px}.mr-home .mr-parking img{object-fit:contain}.mr-home .mr-team{margin-bottom:32px}@media(max-width:680px){.mr-home .doors{padding:0 16px}.mr-home .door-content{padding:16px}.mr-home header{padding:24px 16px}.mr-home .mr-location{margin:16px 12px}} 
+
+.mr-home .door img{height:auto;max-height:390px}.mr-home header{background:#fff!important}.mr-home .door-content{background:white}.mr-home .door:hover{transform:translateY(-2px)}
+
+</style><script>document.documentElement.dataset.tema=new URLSearchParams(location.search).get('alojamiento')==='peatonal'?'peatonal':'humberto';</script></head>
+<body>
+<header>
+<h1>🧮 Calculadora de Presupuesto</h1>
+<a class="back-btn" href="index.html">← Volver al menú</a>
+</header>
+<section class="presupuesto">
+<div id="lista-productos"></div>
+<div class="total-box">
+<h3>Total: <span id="total-presupuesto">$0</span></h3>
+<div class="action-buttons">
+<button class="btn btn-copiar" onclick="copiarTotal()">📋 Copiar Total</button>
+<button class="btn btn-reiniciar" onclick="reiniciarPresupuesto()">🗑️ Reiniciar</button>
+<button class="btn btn-whatsapp" id="btn-confirmar" onclick="enviarPorWhatsApp()">
+                🛒 Confirmar pedido por WhatsApp
+        </button>
+<p id="mensaje-stock" style="display:none; color:#34483B; margin-top:12px; text-align:center;">
+        😔📦 ¡Ups! Nos quedamos sin stock.<br/>
+        🙏 Disculpá las molestias.<br/>
+        💙 ¡Gracias por elegir MiRefugio! 🌿✨
+      </p>
+</div>
+</div>
+</section>
+<script src="config.js"></script>
+<script src="market-images.js"></script>
+<script>
+const CSV_URL = CONFIG.CSV_URL;
+const alojamiento = new URLSearchParams(location.search).get('alojamiento') === 'peatonal' ? 'peatonal' : 'centro';
+const campoStock = alojamiento === 'peatonal' ? 'stock_peatonal' : 'stock';
+document.querySelector('.back-btn').href = 'catalogo.html?alojamiento='+alojamiento;
+function leerCSV(texto) {
+  const filas = [];
+  let fila = [], campo = "", comillas = false;
+
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+
+    if (c === '"') {
+      if (comillas && texto[i + 1] === '"') {
+        campo += '"';
+        i++;
+      } else {
+        comillas = !comillas;
+      }
+    } else if (c === ',' && !comillas) {
+      fila.push(campo);
+      campo = "";
+    } else if ((c === '\n' || c === '\r') && !comillas) {
+      if (c === '\r' && texto[i + 1] === '\n') i++;
+      fila.push(campo);
+      filas.push(fila);
+      fila = [];
+      campo = "";
+    } else {
+      campo += c;
+    }
+  }
+
+  if (campo || fila.length) {
+    fila.push(campo);
+    filas.push(fila);
+  }
+
+  return filas;
+}
+
+async function cargarProductos() {
+  const contenedor = document.getElementById("lista-productos");
+  contenedor.textContent = "Cargando productos...";
+
+  try {
+    const respuesta = await fetch(CSV_URL, { cache: "no-store" });
+    if (!respuesta.ok) throw new Error("No se pudo leer Google Sheets");
+
+    const filas = leerCSV(await respuesta.text());
+    const encabezados = filas.shift().map(x => x.trim().toLowerCase());
+
+    const col = nombre => encabezados.indexOf(nombre);
+
+    if (["nombre", "precio", "img", campoStock, "activo"].some(x => col(x) < 0)) {
+      throw new Error("Faltan columnas en Google Sheets");
+    }
+
+    productos = filas
+      .filter(f => f[col("nombre")]?.trim() && String(f[col("activo")] || "").trim().toUpperCase() === "SI")
+      .map(f => ({
+        nombre: f[col("nombre")].trim(),
+        precio: Number(f[col("precio")]),
+        img: String(f[col("img")] || "").trim(),
+        stock: Number(f[col(campoStock)])
+      }));
+
+    if (productos.some(p =>
+      !Number.isFinite(p.precio) || p.precio < 0 ||
+      !Number.isInteger(p.stock) || p.stock < 0
+    )) {
+      throw new Error("Hay precios o cantidades de stock inválidos");
+    }
+
+    productos = productos.filter(p => p.stock > 0);
+    carrito = {};
+    dibujarProductos();
+    actualizarTotal();
+
+  } catch (error) {
+    contenedor.textContent = "Error al cargar productos: " + error.message;
+    console.error(error);
+  }
+}
+
+function dibujarProductos() {
+  const contenedor = document.getElementById("lista-productos");
+  contenedor.innerHTML = "";
+
+  if (!productos.length) contenedor.textContent = "Próximamente repondremos nuestros productos.";
+  productos.forEach((prod, index) => {
+    const div = document.createElement("div");
+    div.className = "prod-card";
+
+    const img = document.createElement("img");
+
+imagenProducto(img, prod.nombre, prod.img);
+    img.alt = prod.nombre;
+
+    const nombre = document.createElement("strong");
+    nombre.textContent = prod.nombre;
+
+    const precio = document.createElement("div");
+    precio.className = "precio";
+    precio.textContent = "$" + prod.precio.toLocaleString("es-AR");
+
+    const stock = document.createElement("small");
+    stock.textContent = prod.stock > 0
+      ? "Disponible: " + prod.stock
+      : "Sin stock";
+
+    const controles = document.createElement("div");
+    controles.className = "qty-controls";
+
+    const menos = document.createElement("button");
+    menos.className = "qty-btn";
+    menos.textContent = "−";
+    menos.onclick = () => cambiarCantidad(index, -1);
+
+    const cantidad = document.createElement("span");
+    cantidad.id = "cantidad-" + index;
+    cantidad.className = "qty-display";
+    cantidad.textContent = "0";
+
+    const mas = document.createElement("button");
+    mas.className = "qty-btn plus";
+    mas.textContent = "+";
+    mas.disabled = prod.stock === 0;
+    mas.onclick = () => cambiarCantidad(index, 1);
+
+    controles.append(menos, cantidad, mas);
+    div.append(img, nombre, precio, stock, controles);
+    contenedor.appendChild(div);
+  });
+}
+
+function cambiarCantidad(index, delta) {
+   if (pedidoEnProceso) return;
+  const actual = carrito[index] || 0;
+  const nueva = actual + delta;
+
+  if (nueva < 0) return;
+
+  if (nueva > productos[index].stock) {
+    alert("No hay suficiente stock de " + productos[index].nombre);
+    return;
+  }
+
+carrito[index] = nueva;
+
+// Si cambia el carrito, el próximo pedido tendrá un ID nuevo.
+window.pedidoIdPendiente = null;
+
+document.getElementById("cantidad-" + index).textContent = nueva;
+actualizarTotal();
+}
+
+function actualizarTotal() {
+  const total = productos.reduce((suma, p, i) =>
+    suma + p.precio * (carrito[i] || 0), 0);
+
+  document.getElementById("total-presupuesto").textContent =
+    "$" + total.toLocaleString("es-AR");
+}
+
+function reiniciarPresupuesto() {
+  if (pedidoEnProceso) {
+    alert("⏳ Estamos confirmando tu pedido. Esperá un momento.");
+    return;
+  }
+
+  if (confirm("¿Seguro que querés reiniciar el presupuesto?")) {
+    carrito = {};
+    window.pedidoIdPendiente = null;
+    dibujarProductos();
+    actualizarTotal();
+  }
+}
+
+async function copiarTotal() {
+  try {
+    const total = document.getElementById("total-presupuesto").textContent;
+    await navigator.clipboard.writeText(total);
+    alert("✅ Total copiado: " + total);
+  } catch {
+    alert("No se pudo copiar el total.");
+  }
+}
+
+let pedidoEnProceso = false;
+
+function emojiProducto(nombre) {
+ const n=nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ if (/cerveza|quilmes|stella|imperial/.test(n)) return '🍺';
+ if (/agua|guarraziani/.test(n) && !/tonica/.test(n)) return '💧';
+ if (/coca|pepsi|gaseosa|tonica|bebida/.test(n)) return '🥤';
+ if (/galleta|bizcocho|rex|club social/.test(n)) return '🍪';
+ if (/papas|lays|lay.s/.test(n)) return '🍟';
+ if (/ramen|fideos/.test(n)) return '🍜';
+ if (/chocolate|alfajor/.test(n)) return '🍫';
+ return '🛒';
+}
+function enviarPorWhatsApp() {
+ const seleccionados=productos.map((p,i)=>({...p,cantidad:carrito[i]||0})).filter(p=>p.cantidad>0);
+ if (!seleccionados.length) {alert('Seleccioná al menos un producto.');return;}
+ if (!confirm('Se abrirá WhatsApp con el detalle. Recordá presionar Enviar.')) return;
+ const total=seleccionados.reduce((s,p)=>s+p.precio*p.cantidad,0);
+ let mensaje='🏡 Mi Refugio '+(alojamiento==='peatonal'?'Peatonal':'Centro')+'\nHola! Este es el detalle de tu consumo del frigobar ☺️:\n\n';
+ seleccionados.forEach(p=>{mensaje+=`${emojiProducto(p.nombre)} ${p.cantidad}x ${p.nombre} → $${(p.precio*p.cantidad).toLocaleString('es-AR')}\n`;});
+ mensaje+=`\n💰 Total: $${total.toLocaleString('es-AR')}\n\n💙 Gracias por disfrutar de tu estadía con nosotros. 🌿✨`;
+ window.location.href='https://api.whatsapp.com/send?phone=5493513814202&text='+encodeURIComponent(mensaje);
+}
+
+document.addEventListener("DOMContentLoaded", cargarProductos);
+</script>
+<section class="mr-team"><h2>Estamos para ayudarte</h2><p>Una atención cercana, durante toda tu estadía.</p><div class="mr-team-grid"><div class="mr-person" style="--accent:#D94349"><strong>Hanna</strong><p>Reservas y atención</p><a class="mr-wa" href="https://api.whatsapp.com/send?phone=5493513814202&amp;text=%F0%9F%91%8B+%C2%A1Hola%2C+Hanna%21+Quisiera+consultar+sobre+Mi+Refugio." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.7A8.5 8.5 0 1 1 20.5 11.7Z"></path><path d="M8 7.5c-2 2 3 8 6 8.2l2-1.5-2.7-1.7-1.2 1c-1.5-.7-2.5-1.8-3-3l.8-1.2L8 7.5Z"></path></svg> WhatsApp</a></div><div class="mr-person" style="--accent:#003B95"><strong>Carlos</strong><p>Administración</p><a class="mr-wa" href="https://api.whatsapp.com/send?phone=5493517910019&amp;text=%F0%9F%91%8B+%C2%A1Hola%2C+Carlos%21+Quisiera+realizar+una+consulta+administrativa+sobre+Mi+Refugio." rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.7A8.5 8.5 0 1 1 20.5 11.7Z"></path><path d="M8 7.5c-2 2 3 8 6 8.2l2-1.5-2.7-1.7-1.2 1c-1.5-.7-2.5-1.8-3-3l.8-1.2L8 7.5Z"></path></svg> WhatsApp</a></div></div></section><link rel="stylesheet" href="mi-refugio-temas.css"></body>
+</html>

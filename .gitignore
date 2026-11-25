@@ -1,0 +1,11 @@
+.netlify/
+node_modules/
+*.zip
+*.backup*
+*.bak
+.env
+.env.*
+Versiones/
+LEEME_DESA.txt
+LEEME_V8.txt
+api de stock.txt
