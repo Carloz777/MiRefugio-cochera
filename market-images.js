@@ -17,11 +17,66 @@ const imagenesLocales = {
 };
 
 
+
 function imagenProducto(img, nombre, url) {
- const fallback = imagenesLocales[nombre] ? 'imagenes/'+imagenesLocales[nombre] : 'imagenes/producto-generico.svg';
- let src = String(url || '').trim();
- if (!/^https:\/\//i.test(src) && !/^imagenes\//i.test(src)) src = fallback;
- img.referrerPolicy = 'no-referrer';
- img.onerror = () => { img.onerror = () => { img.onerror=null; img.src='imagenes/producto-generico.svg'; }; img.src=fallback; };
- img.src=src;
+    const generica = 'imagenes/producto-generico.svg';
+    const local = imagenesLocales[nombre]
+        ? 'imagenes/' + imagenesLocales[nombre]
+        : generica;
+
+    const src = String(url || '').trim();
+    const candidatos = [];
+
+    if (/^https:\/\//i.test(src)) {
+        try {
+            const u = new URL(src);
+
+            if (/^(www\.|i\.)?imgur\.com$/i.test(u.hostname)) {
+                const m = u.pathname.match(
+                    /^\/([a-zA-Z0-9]+)(?:\.(png|jpg|jpeg|webp|gif))?\/?$/i
+                );
+
+                if (m) {
+                    const base = 'https://i.imgur.com/' + m[1];
+
+                    if (m[2]) candidatos.push(base + '.' + m[2]);
+
+                    candidatos.push(
+                        base + '.png',
+                        base + '.jpg',
+                        base + '.jpeg',
+                        base + '.webp',
+                        base + '.gif',
+                        base
+                    );
+                } else {
+                    candidatos.push(src);
+                }
+            } else {
+                candidatos.push(src);
+            }
+        } catch {
+            candidatos.push(src);
+        }
+    } else if (/^imagenes\//i.test(src)) {
+        candidatos.push(src);
+    }
+
+    candidatos.push(local, generica);
+
+    const opciones = [...new Set(candidatos)];
+    let indice = 0;
+
+    img.referrerPolicy = 'no-referrer';
+
+    img.onerror = function () {
+        indice++;
+        if (indice < opciones.length) {
+            img.src = opciones[indice];
+        } else {
+            img.onerror = null;
+        }
+    };
+
+    img.src = opciones[0];
 }
